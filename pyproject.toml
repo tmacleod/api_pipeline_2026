@@ -1,0 +1,12 @@
+[project]
+name = "api-pipeline-2026-presentation"
+version = "1.0.0"
+description = "PPTX presentation generator for the 2026 API Pipeline Conference & Expo"
+requires-python = ">=3.9"
+dependencies = [
+    "python-pptx>=0.6.21",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
