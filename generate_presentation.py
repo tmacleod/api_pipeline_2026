@@ -2,9 +2,13 @@
 """
 Generate a polished conference presentation PPTX for the API Pipeline Conference 2026.
 
-Title: "Transformer AI for Pipe Grade Verification Under 49 CFR 192.607:
+Title: "Open-Source Transformer AI for Pipe Grade Verification Under 49 CFR 192.607:
         Complementing In-Situ NDE"
 Author: Tristan MacLeod, Kiefner & Associates
+
+Covers the use of TabPFN (open-source, published in Nature 2025) in a GUI tool
+developed by Kiefner with Monte Carlo simulation for pipe grade determination
+when TVC records are unavailable, as part of § 192.624 MAOP reconfirmation.
 """
 
 from pptx import Presentation
@@ -192,7 +196,7 @@ def build_presentation():
 
     # Title
     add_textbox(slide, Inches(0.8), Inches(1.5), Inches(9.5), Inches(1.6),
-                "Transformer AI for Pipe Grade\nVerification Under 49 CFR 192.607",
+                "Open-Source Transformer AI for Pipe Grade\nVerification Under 49 CFR 192.607",
                 font_size=34, bold=True, color=WHITE, font_name=FONT_TITLE,
                 alignment=PP_ALIGN.LEFT)
 
@@ -216,7 +220,7 @@ def build_presentation():
     add_textbox(slide, Inches(0.8), Inches(4.65), Inches(9), Inches(0.45),
                 "Kiefner & Associates", font_size=18, bold=False, color=LIGHT_GRAY)
     add_textbox(slide, Inches(0.8), Inches(5.3), Inches(9), Inches(0.45),
-                "API Pipeline Conference 2026  •  April 2026", font_size=16,
+                "API Pipeline Conference & Expo 2026", font_size=16,
                 bold=False, color=LIGHT_GRAY)
 
     # Logo placeholder
@@ -224,11 +228,13 @@ def build_presentation():
                         "[COMPANY LOGO]")
 
     add_notes(slide,
-              "Welcome and introduction. This presentation covers how transformer-based AI "
-              "can complement traditional in-situ NDE methods for verifying pipe grades under "
-              "49 CFR §192.607. The work is based on Kiefner & Associates' proprietary database "
-              "of over 3,700 destructive test records. The talk is approximately 30 minutes "
-              "with time for questions at the end.")
+              "Welcome and introduction. This presentation covers how TabPFN — an open-source "
+              "transformer model published in Nature (2025) — can complement traditional in-situ "
+              "NDE methods for verifying pipe grades under 49 CFR §192.607. We demonstrate a "
+              "GUI implementation developed by Kiefner & Associates with integrated Monte Carlo "
+              "simulation, trained on over 3,700 destructive test records. This is a non-commercial "
+              "application of open-source AI for the broader §192.624 MAOP reconfirmation process. "
+              "The talk is approximately 30 minutes with time for questions at the end.")
 
     # ══════════════════════════════════════════════════════════════════════════
     # SLIDE 2: The Problem
@@ -240,11 +246,11 @@ def build_presentation():
     add_divider_line(slide, Inches(1.35))
 
     bullets = [
-        "49 CFR §192.607 requires operators to verify assumed pipe grades\nwhen traceable, verifiable, complete (TVC) records are unavailable",
+        "§192.624 requires MAOP reconfirmation for onshore steel\ntransmission pipelines — §192.607 governs pipe grade verification",
+        "Operators must verify assumed grades when traceable, verifiable,\ncomplete (TVC) records are unavailable",
         "Thousands of miles of US pipelines lack adequate records",
         "Default approach: in-situ NDE (indentation / friction-based\nyield strength measurement)",
-        "Core challenge: measured yield strength ≠ manufactured grade",
-        "Material variability + measurement uncertainty → a joint made\nto spec can test below its SMYS"
+        "Core challenge: measured yield strength ≠ manufactured grade"
     ]
     add_bullet_list(slide, Inches(0.8), Inches(1.6), Inches(11.5), Inches(5.0),
                     bullets, font_size=19)
@@ -252,9 +258,10 @@ def build_presentation():
     add_slide_number(slide, slide_num)
     add_notes(slide,
               "TALKING POINTS:\n\n"
-              "• 49 CFR §192.607 was introduced as part of the Mega Rule and requires gas "
-              "pipeline operators to verify the grade of pipe when traceable, verifiable, and "
-              "complete (TVC) records are not available for the material.\n\n"
+              "• §192.624 establishes the framework for MAOP reconfirmation of onshore steel "
+              "transmission pipelines. Within that process, §192.607 requires gas pipeline "
+              "operators to verify the grade of pipe when traceable, verifiable, and complete "
+              "(TVC) records are not available for the material.\n\n"
               "• This affects a huge portion of the US gas transmission network. Many older "
               "pipelines were installed decades ago when record-keeping was less rigorous.\n\n"
               "• The standard approach is to perform in-situ non-destructive examination (NDE) "
@@ -318,25 +325,32 @@ def build_presentation():
     slide_num += 1
     slide = prs.slides.add_slide(blank_layout)
     set_slide_bg(slide)
-    add_section_header(slide, "Our Approach: AI + NDE")
-    add_divider_line(slide, Inches(1.35))
+    add_section_header(slide, "Our Approach: Open-Source AI + NDE",
+                       "GUI tool built on TabPFN with Monte Carlo simulation")
+    add_divider_line(slide, Inches(1.55))
 
     bullets_left = [
-        "Complement (not replace) in-situ NDE\nwith a transformer-based AI classifier",
+        "Complement (not replace) in-situ NDE using\nTabPFN — open-source, published in Nature (2025)",
+        "Kiefner-developed GUI for pipeline operators\nwith integrated Monte Carlo simulation",
         "18 input attributes beyond just yield strength",
-        "Trained on 3,700+ destructive test records\nspanning 25 years (Kiefner database)"
+        "Trained on 3,700+ destructive test records\n(Kiefner database)"
     ]
-    add_bullet_list(slide, Inches(0.8), Inches(1.6), Inches(5.8), Inches(3.5),
-                    bullets_left, font_size=19, spacing=Pt(14))
+    add_bullet_list(slide, Inches(0.8), Inches(1.8), Inches(5.8), Inches(3.5),
+                    bullets_left, font_size=18, spacing=Pt(12))
 
     # Attributes box on right
     add_textbox(slide, Inches(7.2), Inches(1.6), Inches(5.5), Inches(0.4),
                 "18 Input Attributes:", font_size=18, bold=True, color=GOLD)
 
-    attr_col1 = ["Yield Strength (YS)", "Ultimate Tensile (UTS)", "Elongation",
-                 "Wall Thickness", "Outside Diameter", "Vintage / Decade"]
-    attr_col2 = ["Carbon (C)", "Manganese (Mn)", "Phosphorus (P)",
-                 "Sulfur (S)", "Silicon (Si)", "Other chemistry…"]
+    attr_col1 = ["Outside Diameter (OD)", "Wall Thickness (WT)",
+                 "Yield Strength (YS)", "Ultimate Tensile (UTS)",
+                 "Carbon (%C)", "Manganese (%Mn)",
+                 "Sulfur (%S)", "Phosphorus (%P)", "Silicon (%Si)"]
+    attr_col2 = ["Aluminum (%Al)", "Chromium (%Cr)",
+                 "Molybdenum (%Mo)", "Vanadium (%V)",
+                 "Nickel (%Ni)", "Copper (%Cu)",
+                 "Titanium (%Ti)", "Niobium (%Nb)",
+                 "Year of Manufacture"]
 
     # Column 1
     txBox1 = slide.shapes.add_textbox(Inches(7.2), Inches(2.1), Inches(2.8), Inches(3.5))
@@ -374,8 +388,8 @@ def build_presentation():
     highlight.line.width = Pt(1.5)
 
     add_textbox(slide, Inches(1.0), Inches(5.5), Inches(11.4), Inches(0.8),
-                "Key principle: Grade is determined by the full manufacturing specification — "
-                "not a single property. The AI model captures these multi-dimensional relationships.",
+                "Non-commercial, open-source AI: Grade is determined by the full manufacturing "
+                "specification — not a single property. The GUI makes this accessible to operators.",
                 font_size=17, bold=False, color=TEAL, alignment=PP_ALIGN.CENTER)
 
     add_slide_number(slide, slide_num)
@@ -383,19 +397,15 @@ def build_presentation():
               "TALKING POINTS:\n\n"
               "• Our approach is explicitly designed to COMPLEMENT existing NDE — not replace "
               "it. The field measurements are critical inputs to the model.\n\n"
-              "• We use 18 attributes total. Beyond yield strength, we incorporate UTS, "
-              "elongation, dimensional data (wall thickness, OD), chemical composition "
-              "(C, Mn, P, S, Si, and potentially other elements), and vintage/decade of "
-              "manufacture.\n\n"
-              "• The training dataset is Kiefner's proprietary database of over 3,700 "
-              "destructive test records accumulated over 25 years of materials testing. Each "
-              "record has the full suite of mechanical properties, chemistry, dimensions, AND "
-              "a verified grade.\n\n"
-              "• The key insight is that grade is a manufacturing specification that accounts "
-              "for chemistry, mechanical properties, and dimensional tolerances together. "
-              "A model that considers all of these attributes simultaneously has a much better "
-              "chance of correctly identifying grade than any single measurement.\n\n"
-              "TRANSITION: Let's talk about the specific AI model we chose and why.")
+              "• We use 18 attributes: OD, WT, YS, UTS, and 13 chemistry elements "
+              "(C, Mn, S, P, Si, Al, Cr, Mo, V, Ni, Cu, Ti, Nb), plus year of manufacture.\n\n"
+              "• The AI model is TabPFN — open-source and published in Nature in 2025. This "
+              "is a non-commercial application. Kiefner has developed a GUI implementation "
+              "with integrated Monte Carlo simulation so pipeline operators can use it directly.\n\n"
+              "• The training dataset is Kiefner's database of over 3,700 destructive test "
+              "records. Each record has the full suite of mechanical properties, chemistry, "
+              "dimensions, AND a verified grade.\n\n"
+              "TRANSITION: Let's talk about why we chose TabPFN specifically.")
 
     # ══════════════════════════════════════════════════════════════════════════
     # SLIDE 5: What is TabPFN?
@@ -404,14 +414,14 @@ def build_presentation():
     slide = prs.slides.add_slide(blank_layout)
     set_slide_bg(slide)
     add_section_header(slide, "What is TabPFN?",
-                       "Tabular Prior-Data Fitted Network — a foundational transformer model")
+                       "Open-source transformer model for tabular data — published in Nature (2025)")
     add_divider_line(slide, Inches(1.55))
 
     bullets = [
-        "Published in Nature (2025) — state-of-the-art for\ntabular classification tasks",
+        "Open-source model published in Nature (2025) —\nstate-of-the-art for tabular classification",
         "Pre-trained on millions of synthetic datasets;\nperforms in-context learning at inference",
         "No hyperparameter tuning needed — unlike random\nforests, gradient boosting, or neural networks",
-        "Ideal for moderate-sized datasets like ours (3,700 records)"
+        "Non-commercial application: ideal for moderate-sized\ndatasets like ours (3,700 records)"
     ]
     add_bullet_list(slide, Inches(0.8), Inches(1.8), Inches(6.5), Inches(4.5),
                     bullets, font_size=19, spacing=Pt(14))
@@ -426,9 +436,9 @@ def build_presentation():
     add_slide_number(slide, slide_num)
     add_notes(slide,
               "TALKING POINTS:\n\n"
-              "• TabPFN stands for Tabular Prior-Data Fitted Network. It was published in "
-              "Nature in 2025 by Hollmann et al. and represents a paradigm shift in how we "
-              "approach tabular machine learning.\n\n"
+              "• TabPFN stands for Tabular Prior-Data Fitted Network. It is an open-source "
+              "model published in Nature in 2025 by Hollmann et al. and represents a paradigm "
+              "shift in how we approach tabular machine learning. Our use is non-commercial.\n\n"
               "• Traditional ML workflow: choose a model, tune hyperparameters, cross-validate, "
               "iterate. TabPFN eliminates most of this. It's pre-trained on millions of "
               "synthetic tabular datasets that cover a vast range of possible data patterns.\n\n"
@@ -450,7 +460,7 @@ def build_presentation():
     slide = prs.slides.add_slide(blank_layout)
     set_slide_bg(slide)
     add_section_header(slide, "Handling Measurement Uncertainty",
-                       "Monte Carlo simulation propagates real-world uncertainty through the model")
+                       "Monte Carlo simulation integrated into the Kiefner GUI")
     add_divider_line(slide, Inches(1.55))
 
     bullets = [
@@ -464,12 +474,12 @@ def build_presentation():
 
     # MC diagram placeholder
     add_placeholder_box(slide, Inches(6.8), Inches(1.8), Inches(5.8), Inches(4.8),
-                        "[FIGURE: Monte Carlo Uncertainty Propagation\n\n"
-                        "Flow: Input attributes with tolerances →\n"
+                        "[FIGURE: Monte Carlo in Kiefner GUI\n\n"
+                        "Flow: 18 input attributes with tolerances →\n"
                         "MC jittering (N iterations) →\n"
-                        "TabPFN model →\n"
+                        "TabPFN model (open-source) →\n"
                         "Grade probability distribution\n\n"
-                        "Show distribution histogram of predicted grades]")
+                        "Show GUI screenshot with distribution histogram]")
 
     add_slide_number(slide, slide_num)
     add_notes(slide,
@@ -600,10 +610,10 @@ def build_presentation():
               "its minimum?\n\n"
               "• With yield strength alone, we genuinely cannot tell. Both scenarios are "
               "physically plausible given normal material variability.\n\n"
-              "• But when we feed all 18 attributes into the model — the chemistry is "
-              "consistent with X42-era steel, the Mn content is in the X42 range, the carbon "
-              "equivalent matches X42 specifications — the model assigns high confidence to "
-              "X42.\n\n"
+              "• But when we feed all 18 attributes into the GUI — OD, WT, YS, UTS, 13 "
+              "chemistry elements, and year of manufacture — the chemistry is consistent with "
+              "X42-era steel, the Mn content is in the X42 range — the model assigns high "
+              "confidence to X42.\n\n"
               "• The Monte Carlo analysis might show something like 85% probability X42, "
               "12% X46, 3% other. That's a clear, defensible result.\n\n"
               "TRANSITION: What about the even more concerning case — when strength tests "
@@ -743,54 +753,53 @@ def build_presentation():
     slide_num += 1
     slide = prs.slides.add_slide(blank_layout)
     set_slide_bg(slide)
-    add_section_header(slide, "Regulatory Defensibility",
-                       "Meeting 49 CFR §192.607 expectations")
+    add_section_header(slide, "Regulatory Alignment",
+                       "§192.607(c) and §192.607(d) within the §192.624 MAOP reconfirmation process")
     add_divider_line(slide, Inches(1.55))
 
     bullets = [
-        "Documented, repeatable methodology with\ntransparent, auditable inputs and outputs",
-        "Measurement uncertainty explicitly quantified\nthrough Monte Carlo simulation",
+        "Enhances §192.607(c): strengthens grade determination\nby integrating 18 attributes beyond strength alone",
+        "Enhances §192.607(d): provides quantified confidence\nlevels and Monte Carlo uncertainty analysis",
+        "Documented, repeatable methodology with transparent,\nauditable inputs and outputs",
         "Does not replace NDE — complements and enhances\nconfidence in NDE-based grade assignments",
-        "Suitable for inclusion in MAOP reconfirmation\ndocumentation packages"
+        "Suitable for §192.624 MAOP reconfirmation\ndocumentation packages"
     ]
     add_bullet_list(slide, Inches(0.8), Inches(1.8), Inches(11.5), Inches(4.5),
                     bullets, font_size=20, spacing=Pt(18))
 
     # Regulatory compliance mini-box
     reg_box = slide.shapes.add_shape(
-        MSO_SHAPE.ROUNDED_RECTANGLE, Inches(3.0), Inches(5.3), Inches(7.3), Inches(1.3)
+        MSO_SHAPE.ROUNDED_RECTANGLE, Inches(3.0), Inches(5.5), Inches(7.3), Inches(1.1)
     )
     reg_box.fill.solid()
     reg_box.fill.fore_color.rgb = RGBColor(0x15, 0x22, 0x3A)
     reg_box.line.color.rgb = GOLD
     reg_box.line.width = Pt(1.5)
 
-    add_textbox(slide, Inches(3.2), Inches(5.45), Inches(6.9), Inches(1.0),
-                "§192.607 alignment: Verified methodology  •  Quantified uncertainty\n"
-                "Traceable data  •  Documented results  •  Engineering judgment supported",
+    add_textbox(slide, Inches(3.2), Inches(5.65), Inches(6.9), Inches(0.8),
+                "§192.607(c)/(d) → §192.624 MAOP reconfirmation\n"
+                "Verified methodology  •  Quantified uncertainty  •  Documented results",
                 font_size=16, bold=False, color=GOLD, alignment=PP_ALIGN.CENTER)
 
     add_slide_number(slide, slide_num)
     add_notes(slide,
               "TALKING POINTS:\n\n"
-              "• A critical question for any new technology in pipeline integrity: does it "
-              "meet regulatory requirements? We've designed this framework with §192.607 "
-              "compliance in mind from the start.\n\n"
-              "• The methodology is fully documented and repeatable. Given the same inputs, "
-              "you get the same outputs every time (with the stochastic MC component bounded "
-              "and reproducible with fixed random seeds).\n\n"
-              "• All inputs and outputs are transparent and auditable. There are no 'black box' "
-              "elements — every input attribute is a physical measurement, and the model's "
-              "output is a probability distribution over known API 5L grades.\n\n"
-              "• Measurement uncertainty is not hand-waved — it's explicitly quantified and "
-              "propagated through the analysis via Monte Carlo simulation. This is actually "
-              "MORE rigorous than most current practices that use point estimates.\n\n"
-              "• Crucially, this does NOT replace NDE. It uses NDE results as inputs and "
-              "provides additional confidence in the grade assignment. This is a complement, "
-              "not a replacement.\n\n"
-              "• The results package — including inputs, model outputs, confidence levels, "
-              "and uncertainty quantification — is suitable for inclusion in MAOP "
-              "reconfirmation documentation.\n\n"
+              "• This tool specifically enhances two clauses of §192.607:\n\n"
+              "• §192.607(c): Our approach strengthens grade determination by integrating "
+              "18 attributes — not just yield strength. The multi-attribute analysis provides "
+              "a more robust basis for grade assignment than strength-only methods.\n\n"
+              "• §192.607(d): The Monte Carlo simulation provides explicit, quantified "
+              "confidence levels for each grade determination. This gives operators and "
+              "regulators a clear measure of certainty in the result.\n\n"
+              "• Note: This tool does not reduce the number of required digs — in-situ NDE "
+              "tools still operate at approximately 1 joint per day, so we cannot help with "
+              "alternative sample programs. The value is in enhanced accuracy and confidence "
+              "of each determination.\n\n"
+              "• All of this feeds into the broader §192.624 MAOP reconfirmation process "
+              "for onshore steel transmission pipelines.\n\n"
+              "• The methodology is fully documented, repeatable, and auditable. TabPFN is "
+              "open-source, making the underlying model transparent and independently "
+              "verifiable.\n\n"
               "TRANSITION: Let's bring it all together with a summary of the framework.")
 
     # ══════════════════════════════════════════════════════════════════════════
@@ -805,15 +814,15 @@ def build_presentation():
     # Flow diagram placeholder — large, centered
     add_placeholder_box(slide, Inches(0.8), Inches(1.7), Inches(11.8), Inches(4.8),
                         "[FIGURE: Framework Flow Diagram\n\n"
-                        "Field NDE Measurements\n"
+                        "Field NDE Measurements (18 inputs)\n"
                         "          ↓\n"
-                        "18 Input Attributes + MC Uncertainty Simulation\n"
+                        "Kiefner GUI Application\n"
                         "          ↓\n"
-                        "TabPFN Classifier\n"
+                        "TabPFN (open-source) + MC Simulation\n"
                         "          ↓\n"
                         "Grade Prediction with Confidence Probabilities\n"
                         "          ↓\n"
-                        "Regulatory Documentation Package]")
+                        "§192.607(c)/(d) → §192.624 Documentation]")
 
     add_slide_number(slide, slide_num)
     add_notes(slide,
@@ -844,10 +853,10 @@ def build_presentation():
     add_divider_line(slide, Inches(1.35))
 
     takeaways = [
-        "Measured yield strength ≠ grade — AI resolves\nambiguity using 18 attributes simultaneously",
-        "Monte Carlo simulation properly handles real-world\nmeasurement uncertainty",
-        "97% cross-validated accuracy on 3,700+ destructive\ntest records spanning 25 years",
-        "Complements NDE — provides defensible, documented\ngrade verification for §192.607 compliance"
+        "Open-source TabPFN resolves grade ambiguity\nusing 18 attributes — not just yield strength",
+        "Kiefner GUI with Monte Carlo simulation makes\nthis accessible to pipeline operators",
+        "97% cross-validated accuracy on 3,700+ destructive\ntest records",
+        "Enhances §192.607(c)/(d) for §192.624 MAOP\nreconfirmation — complements, not replaces, NDE"
     ]
 
     # Numbered takeaways with large numbers
